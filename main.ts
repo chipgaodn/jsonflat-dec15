@@ -68,14 +68,16 @@ function solve(text) {
   return lines.join("\n") + "\n";
 }
 
+const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 let names = [];
 try {
-  names = readdirSync("/input");
+  names = readdirSync(inputDir);
 } catch {}
 if (names.length > 0) {
   const name = names[0];
   const stem = name.endsWith(".in") ? name.slice(0, -3) : name;
-  writeFileSync("/output/" + stem + ".out", solve(readFileSync("/input/" + name, "utf8")));
+  writeFileSync(outputDir + "/" + stem + ".out", solve(readFileSync(inputDir + "/" + name, "utf8")));
 } else {
   process.stdout.write(solve(readFileSync(0, "utf8")));
 }
